@@ -1,4 +1,9 @@
+export const lifeStartDate = '2026-12-02';
+export function lifeDay(date:string){
+ return Math.max(0, Math.floor((Date.parse(date+'T12:00Z')-Date.parse(lifeStartDate+'T12:00Z'))/86400000)+1);
+}
 export function schedule(date:string){
+ if(date<lifeStartDate)return [];
  const day=new Date(date+'T12:00Z').getUTCDay();
  const morning=[['07:00','08:00','Подъём, душ, завтрак и сборы'],['08:00','09:30','AI-блог · один Reels и 5 минут паузы'],['09:30','10:00','Bimba Bre · публикация 20 минут и перерыв']];
  if(!day||day===6)return morning;

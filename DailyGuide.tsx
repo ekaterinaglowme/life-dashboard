@@ -1,5 +1,5 @@
 import React from 'react';
-import {schedule} from './schedule';
+import {schedule,lifeDay} from './schedule';
 
 type GuideItem = {id:string; kind:string; title:string; [key:string]:string};
 type Props = {
@@ -44,7 +44,7 @@ export function DailyGuide({date,zone,items,day,onField,onOpen,onCreate,onJourna
 
   return <section className="daily-guide">
     <h2>Гайд на сегодня</h2>
-    <p>{block ? <><b>{current?'Сейчас':'Далее'} · {block[0]}–{block[1]}</b><br/>{block[2]}</> : 'Запланированные блоки закончились. Можно записать итог дня.'}</p>
+    <p>{!lifeDay(date) ? 'Начинаем 2 декабря. Пока можно подготовить задачи для первого дня.' : block ? <><b>{current?'Сейчас':'Далее'} · {block[0]}–{block[1]}</b><br/>{block[2]}</> : 'Запланированные блоки закончились. Можно записать итог дня.'}</p>
     <div className="guide-grid">
       <article>
         <h3>100 дней AI</h3>
